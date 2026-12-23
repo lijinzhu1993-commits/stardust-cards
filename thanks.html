@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank you! Tell us about your card | Stardust Card Studio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="wrap">
+    <nav><a class="logo" href="./">✦ Stardust <span>Card Studio</span></a></nav>
+
+    <header class="hero" style="padding-bottom:30px">
+      <div class="eyebrow">Almost there</div>
+      <h1>Pay, then <em>tell us about your card</em></h1>
+      <p class="lead">PayPal has opened in a new tab. Send <strong data-price></strong> there, then fill in this form. We'll email your private card link within 24 hours.</p>
+      <p><a class="btn btn-ghost" id="payAgain" target="_blank" rel="noopener">Didn't see PayPal? Open it here ↗</a></p>
+    </header>
+
+    <form class="panel" id="order" method="POST">
+      <input type="hidden" name="_subject" value="New overseas birthday card order" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_next" id="next" />
+
+      <input type="hidden" name="product" value="birthday" />
+      <label for="email">Your email <span class="opt">(we send the card link here)</span></label>
+      <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+      <label for="paypal">Name or email used on PayPal <span class="opt">(so we can match your payment)</span></label>
+      <input id="paypal" name="paypal_payer" required placeholder="Name or PayPal email" />
+
+      <label for="to">Recipient's name</label>
+      <input id="to" name="recipient_name" required maxlength="40" placeholder="e.g. Grandma, Emma, My love" />
+
+      <label for="msg">Your message</label>
+      <textarea id="msg" name="message" required maxlength="600" placeholder="Happy birthday! Wishing you a year full of light..."></textarea>
+      <p class="hint">Up to 600 characters. Emoji are welcome.</p>
+
+      <label for="from">Signed by</label>
+      <input id="from" name="from_name" required maxlength="40" placeholder="e.g. With love, Jenna" />
+
+      <div id="photoBox">
+        <label for="photo">Photo link <span class="opt">(optional)</span></label>
+        <input id="photo" name="photo_link" type="url" placeholder="https://..." />
+        <p class="hint">Paste a link from Google Photos, Dropbox, Imgur, etc. Or simply reply to our delivery email with the photo attached.</p>
+      </div>
+
+      <label for="lang">Card language</label>
+      <select id="lang" name="language">
+        <option>English</option>
+        <option>Chinese (中文)</option>
+      </select>
+
+      <label for="notes">Anything else? <span class="opt">(optional)</span></label>
+      <input id="notes" name="notes" maxlength="300" placeholder="Deadline, special requests..." />
+
+      <p style="margin-top:26px"><button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Send my card details ✦</button></p>
+      <p class="hint" style="text-align:center" data-contact-wrap>Problems with the form? Email <a data-contact></a></p>
+    </form>
+
+    <div class="panel" id="done" style="display:none;text-align:center">
+      <h2>All set! ✨</h2>
+      <p class="sub" style="margin:10px 0 0">We've got your details. Watch your inbox (and spam folder) for your card link within 24 hours.</p>
+    </div>
+  </div>
+
+  <footer><div class="wrap">© <span data-year></span> Stardust Card Studio</div></footer>
+
+  <script src="config.js"></script>
+  <script src="stars.js"></script>
+  <script>
+    const cfg = window.SITE_CONFIG;
+    const q = new URLSearchParams(location.search);
+    const form = document.getElementById("order");
+    document.getElementById("payAgain").href = cfg.paypal.birthday;
+
+    if (q.get("sent") === "1") {
+      form.style.display = "none";
+      document.querySelector(".hero").style.display = "none";
+      document.getElementById("done").style.display = "block";
+    }
+
+    form.action = cfg.formEndpoint;
+    document.getElementById("next").value = location.href.split("?")[0] + "?sent=1";
+    form.addEventListener("submit", e => {
+      if (!cfg.formEndpoint) {
+        e.preventDefault();
+        alert("The order form isn't connected yet. Please email us your details instead.");
+      }
+    });
+  </script>
+</body>
+</html>

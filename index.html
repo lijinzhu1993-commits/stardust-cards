@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stardust Card Studio | Personalized 3D Birthday Card</title>
+  <meta name="description" content="A magical interactive 3D birthday card made just for your loved one. A private link they open on any phone or computer, with your message, photo and a music-box melody. $4.99." />
+  <meta property="og:title" content="Stardust Card Studio | Personalized 3D Birthday Card" />
+  <meta property="og:description" content="A glowing 3D birthday cake with your own message and photo, delivered as a private link. $4.99." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">✦ Stardust <span>Card Studio</span></a>
+      <div class="links">
+        <a href="#cards">The card</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#cards" class="cta">Order</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Handmade digital gifts</div>
+      <h1>A birthday card that <em>glows</em>,<br />made just for them</h1>
+      <p class="lead">Thousands of stardust particles swirl into a glowing 3D birthday cake. They light the candle, make a wish, and your personal message and photo appear with a music-box melody. Delivered as a private link that opens on any phone or computer.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#cards">Get yours · <span data-price></span></a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="trust">Secure checkout with PayPal · Delivered by email within 24 hours · No app needed</p>
+    </header>
+  </div>
+
+  <section id="cards">
+    <div class="wrap">
+      <h2>The 3D Stardust Birthday Cake</h2>
+      <p class="sub">Tap the preview to play with it. This is a live demo, exactly what your recipient will see.</p>
+
+      <div class="products single">
+        <article class="product">
+          <div class="preview">
+            <button class="poster birthday" data-play="birthday" aria-label="Play the Birthday card demo">
+              <span class="emoji">🎂</span><span class="play">▶ Tap to play live demo</span>
+            </button>
+          </div>
+          <div class="body">
+            <h3>🎂 3D Stardust Birthday Cake</h3>
+            <ul>
+              <li>A three-tier glowing cake with a candle they light themselves</li>
+              <li>Make-a-wish moment with a music-box melody</li>
+              <li>Your message plus a golden-framed photo</li>
+              <li>English or Chinese, your choice</li>
+            </ul>
+            <div class="price-row">
+              <div class="price"><span data-price></span> <small>one-time</small></div>
+              <button class="btn btn-gold" data-buy="birthday">Buy with PayPal</button>
+            </div>
+            <a class="demo-link" data-demo-link="birthday" target="_blank" rel="noopener">Open full-screen demo ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Three easy steps. Most cards are delivered the same day.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h4>Pay securely</h4><p>Check out with PayPal or a debit/credit card. You never share card details with us.</p></div>
+        <div class="step"><div class="num">2</div><h4>Tell us what to write</h4><p>After paying you'll see a short form: their name, your message, an optional photo and your email.</p></div>
+        <div class="step"><div class="num">3</div><h4>Get your private link</h4><p>Within 24 hours we email you a personal card link. Send it by text, WhatsApp, email or anywhere.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>What exactly do I receive?</summary><p>A private web link to your personalized 3D card. It works in any modern browser on phones, tablets and computers. Nothing to download or install.</p></details>
+        <details><summary>How fast is delivery?</summary><p>Usually within a few hours, always within 24 hours of receiving your form. The link is sent to the email you provide.</p></details>
+        <details><summary>Can I add a photo?</summary><p>Yes. Paste a link to your photo in the form, or reply to our delivery email with the photo attached.</p></details>
+        <details><summary>How long does the link last?</summary><p>The card is yours to keep. The link has no expiry date, so they can open it again any time.</p></details>
+        <details><summary>What if something is wrong with my card?</summary><p>Just reply to the delivery email and we'll fix any text or photo for free. If we can't deliver your card, you get a full refund.</p></details>
+        <details><summary>Is payment safe?</summary><p>All payments are handled by PayPal. We never see or store your card details.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span data-year></span> Stardust Card Studio · Digital products, delivered by email</p>
+      <p data-contact-wrap>Questions? <a data-contact></a></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="stars.js"></script>
+  <script>
+    const cfg = window.SITE_CONFIG;
+    // Load one heavy 3D demo at a time, only when tapped.
+    const posters = {};
+    document.querySelectorAll("[data-play]").forEach(p => {
+      posters[p.dataset.play] = p.outerHTML;
+      p.parentElement.addEventListener("click", e => {
+        const btn = e.target.closest("[data-play]");
+        if (!btn) return;
+        document.querySelectorAll(".preview iframe").forEach(f => {
+          const key = f.dataset.key;
+          f.parentElement.innerHTML = posters[key];
+        });
+        const key = btn.dataset.play;
+        btn.parentElement.innerHTML =
+          `<iframe data-key="${key}" src="${cfg.demos[key]}" title="Live card demo" allow="autoplay"></iframe>`;
+      });
+    });
+    document.querySelectorAll("[data-demo-link]").forEach(a => (a.href = cfg.demos[a.dataset.demoLink]));
+    document.querySelectorAll("[data-buy]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const link = cfg.paypal[btn.dataset.buy];
+        if (!link) return alert("Checkout opens very soon. Please check back in a little while!");
+        // PayPal opens in a new tab; this tab moves to the order form.
+        window.open(link, "_blank", "noopener");
+        location.href = "thanks.html?product=" + btn.dataset.buy;
+      });
+    });
+  </script>
+</body>
+</html>
